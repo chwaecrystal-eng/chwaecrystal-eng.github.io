@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>넥슨전자 YTN 다큐S프라임 (미리보기)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  /* ── 미리보기용 바탕 (홈페이지에 넣을 때는 이 body 스타일은 빼도 됨) ── */
+  body{margin:0;background:#eef3fb;font-family:"Noto Sans KR",system-ui,sans-serif}
+  .preview-bar{display:flex;justify-content:center;gap:8px;padding:14px 16px;background:#0a1a3f}
+  .preview-bar button{font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid #3d5a99;background:transparent;color:#cfe0ff;cursor:pointer}
+  .preview-bar button[aria-pressed="true"]{background:#1e6bff;border-color:#1e6bff;color:#fff}
+
+  /* ================================================================
+     ▼▼▼ 여기부터 홈페이지에 넣을 CSS (모든 이름이 nx-ytn 으로 시작) ▼▼▼
+     ================================================================ */
+  .nx-ytn{
+    --nx-navy:#0a1a3f; --nx-navy-2:#0f2a66; --nx-blue:#1e6bff; --nx-sky:#5fb4ff;
+    --nx-gold:#ffc83d; --nx-ink:#e9f1ff; --nx-dim:#9fb6dc; --nx-line:rgba(120,170,255,.18);
+    position:relative;overflow:hidden;color:var(--nx-ink);
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(30,107,255,.35), transparent 60%),
+      radial-gradient(700px 420px at -10% 110%, rgba(95,180,255,.18), transparent 60%),
+      linear-gradient(180deg,var(--nx-navy) 0%, #081433 100%);
+    padding:clamp(56px,8vw,104px) 16px;
+    font-family:"Noto Sans KR",system-ui,-apple-system,sans-serif;line-height:1.6;
+  }
+  /* 회로 기판 느낌의 은은한 격자 */
+  .nx-ytn::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
+    background-image:linear-gradient(var(--nx-line) 1px,transparent 1px),linear-gradient(90deg,var(--nx-line) 1px,transparent 1px);
+    background-size:48px 48px;mask-image:radial-gradient(ellipse at 70% 20%,#000 0%,transparent 70%)}
+  .nx-ytn *{box-sizing:border-box}
+  .nx-ytn__inner{position:relative;max-width:1160px;margin:0 auto}
+
+  .nx-ytn__eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--nx-sky);text-transform:uppercase}
+  .nx-ytn__eyebrow::before{content:"";width:28px;height:2px;background:var(--nx-sky)}
+  .nx-ytn__title{margin:14px 0 10px;font-size:clamp(26px,4.2vw,44px);font-weight:900;line-height:1.25;letter-spacing:-.02em;word-break:keep-all}
+  .nx-ytn__title em{font-style:normal;color:var(--nx-gold)}
+  .nx-ytn__lead{margin:0;max-width:720px;color:var(--nx-dim);font-size:clamp(15px,1.6vw,17px);word-break:keep-all}
+
+  .nx-ytn__grid{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(20px,3vw,36px);margin-top:clamp(28px,4vw,44px);align-items:start}
+
+  /* 영상 */
+  .nx-ytn__video{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:16/9;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.6),0 0 0 1px rgba(120,170,255,.25)}
+  .nx-ytn__video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .nx-ytn__play{all:unset;position:absolute;inset:0;cursor:pointer;display:block}
+  .nx-ytn__play img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s,filter .4s}
+  .nx-ytn__play:hover img{transform:scale(1.02);filter:brightness(1.08)}
+  .nx-ytn__play:focus-visible{outline:3px solid var(--nx-gold);outline-offset:-3px}
+  .nx-ytn__badge{position:absolute;top:14px;left:14px;z-index:2;pointer-events:none;
+    background:rgba(10,26,63,.85);backdrop-filter:blur(6px);color:#fff;font-size:12px;font-weight:700;
+    padding:6px 12px;border-radius:999px;border:1px solid rgba(255,200,61,.6)}
+  .nx-ytn__badge b{color:var(--nx-gold)}
+  .nx-ytn__actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .nx-ytn__btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:12px;font-size:15px;font-weight:700;text-decoration:none;transition:transform .15s,background .15s}
+  .nx-ytn__btn:hover{transform:translateY(-1px)}
+  .nx-ytn__btn--main{background:var(--nx-blue);color:#fff}
+  .nx-ytn__btn--main:hover{background:#3b80ff}
+  .nx-ytn__btn--ghost{border:1px solid rgba(159,182,220,.45);color:var(--nx-ink)}
+  .nx-ytn__btn--ghost:hover{background:rgba(255,255,255,.06)}
+  .nx-ytn__btn svg{width:18px;height:18px;flex:none}
+
+  /* 오른쪽 카드 */
+  .nx-ytn__card{background:rgba(255,255,255,.04);border:1px solid rgba(120,170,255,.2);border-radius:18px;padding:clamp(20px,2.4vw,28px)}
+  .nx-ytn__meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+  .nx-ytn__meta li{font-size:12px;font-weight:500;color:var(--nx-dim);border:1px solid rgba(159,182,220,.3);border-radius:999px;padding:3px 10px}
+  .nx-ytn__card h3{margin:0 0 4px;font-size:18px;font-weight:700;word-break:keep-all}
+  .nx-ytn__card .nx-ytn__ep{margin:0 0 18px;color:var(--nx-dim);font-size:14px}
+  .nx-ytn__points{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .nx-ytn__points li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;font-size:15px;word-break:keep-all}
+  .nx-ytn__points i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(30,107,255,.18);color:var(--nx-sky)}
+  .nx-ytn__points i svg{width:18px;height:18px}
+  .nx-ytn__points small{display:block;color:var(--nx-dim);font-size:13px}
+
+  .nx-ytn__poster{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;margin-top:18px;padding-top:18px;border-top:1px solid rgba(120,170,255,.15);text-decoration:none;color:inherit}
+  .nx-ytn__poster img{width:96px;height:96px;object-fit:cover;object-position:top;border-radius:10px;border:1px solid rgba(255,255,255,.15)}
+  .nx-ytn__poster span{font-size:14px;font-weight:700}
+  .nx-ytn__poster small{display:block;font-weight:400;color:var(--nx-dim);font-size:13px}
+  .nx-ytn__poster:hover span{color:var(--nx-gold)}
+
+  .nx-ytn__credit{margin:clamp(24px,3vw,32px) 0 0;font-size:12px;color:#7d93bb;word-break:keep-all}
+  .nx-ytn__credit a{color:inherit}
+
+  @media (max-width:860px){ .nx-ytn__grid{grid-template-columns:1fr} }
+  @media (prefers-reduced-motion:reduce){ .nx-ytn__btn{transition:none} }
+  /* ▲▲▲ 홈페이지에 넣을 CSS 끝 ▲▲▲ */
+
+  [data-lang-block]{display:none}
+  [data-lang-block].is-on{display:block}
+</style>
+</head>
+<body>
+
+<div class="preview-bar">
+  <button type="button" data-show="ko" aria-pressed="true">한국어</button>
+  <button type="button" data-show="en" aria-pressed="false">English</button>
+</div>
+
+<!-- ================================================================
+     ▼▼▼ 한국어판: 홈페이지 '홍보 / 언론보도' 자리에 이 <section> 통째로 ▼▼▼
+     ================================================================ -->
+<div data-lang-block="ko" class="is-on">
+<section class="nx-ytn" id="media-ytn" aria-labelledby="nx-ytn-title">
+  <div class="nx-ytn__inner">
+    <span class="nx-ytn__eyebrow">Media · 방송 소개</span>
+    <h2 class="nx-ytn__title" id="nx-ytn-title">넥슨전자, YTN사이언스 <em>〈다큐S프라임〉</em>에<br>소개되었습니다</h2>
+    <p class="nx-ytn__lead">AI가 바꾸는 제조 현장. 반도체 번인 테스트 소켓용 컨택핀 전문기업 넥슨전자의 생산 현장과 기술이 다큐멘터리로 방영되었습니다.</p>
+
+    <div class="nx-ytn__grid">
+      <div>
+        <div class="nx-ytn__video">
+                    <button type="button" class="nx-ytn__play" data-yt="NOT9bTvIZ4A" data-start="1070" data-end="1363" data-title="YTN사이언스 다큐S프라임 – 제조업을 바꾸는 AX 대전환 (넥슨전자 편)" aria-label="넥슨전자 편 영상 재생 (YTN사이언스 다큐S프라임, 17:50–22:43)">
+            <img src="ytn-thumb-ko.jpg" alt="" width="1280" height="720" loading="lazy">
+          </button>
+        </div>
+        <div class="nx-ytn__actions">
+          <a class="nx-ytn__btn nx-ytn__btn--main" href="https://youtu.be/NOT9bTvIZ4A?t=1070" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            유튜브에서 넥슨전자 편 보기
+          </a>
+          <a class="nx-ytn__btn nx-ytn__btn--ghost" href="https://youtu.be/NOT9bTvIZ4A" target="_blank" rel="noopener">전체 방송 보기 (25분)</a>
+        </div>
+      </div>
+
+      <aside class="nx-ytn__card">
+        <ul class="nx-ytn__meta"><li>YTN사이언스</li><li>다큐S프라임</li><li>2026.11.27 첫 방송</li></ul>
+        <h3>제조업을 바꾸는 AX 대전환</h3>
+        <p class="nx-ytn__ep">넥슨전자 소개 구간 · 17:50 ~ 22:43 (약 5분)</p>
+        <ul class="nx-ytn__points">
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></i>
+            <div>AI 도입으로 달라진 생산 현장<small>반도체 검사용 컨택핀 제조 공정</small></div></li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg></i>
+            <div>국산 AI 반도체(NPU) 현장 실증<small>제조 현장 적용 검증 사업</small></div></li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></i>
+            <div>AI 모델 지속 관리 기술<small>현장에서 계속 똑똑해지는 AI</small></div></li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></i>
+            <div>최경나 COO 인터뷰 출연</div></li>
+        </ul>
+        <a class="nx-ytn__poster" href="ytn-dokuprime-poster.jpg" target="_blank" rel="noopener">
+          <img src="ytn-dokuprime-poster.jpg" alt="넥슨전자 YTN사이언스 다큐S프라임 방송 안내 포스터" loading="lazy" width="96" height="96">
+          <span>방송 안내 포스터 크게 보기<small>방송 일정 · 넥슨전자 주요 역량</small></span>
+        </a>
+      </aside>
+    </div>
+
+    <p class="nx-ytn__credit">
+      영상 출처: YTN사이언스 〈다큐S프라임〉 「제조업을 바꾸는 AX 대전환」. 영상의 저작권은 YTN에 있으며,
+      <a href="https://www.youtube.com/channel/UCZdBJIbJz0P9xyFipgOj1fA" target="_blank" rel="noopener">YTN사이언스 공식 유튜브 채널</a>에 공개된 영상을 유튜브 공유(퍼가기) 기능으로 소개합니다.
+    </p>
+  </div>
+</section>
+</div>
+<!-- ▲▲▲ 한국어판 끝 ▲▲▲ -->
+
+<!-- ================================================================
+     ▼▼▼ English version (for the English page) ▼▼▼
+     ================================================================ -->
+<div data-lang-block="en">
+<section class="nx-ytn" id="media-ytn-en" lang="en" aria-labelledby="nx-ytn-title-en">
+  <div class="nx-ytn__inner">
+    <span class="nx-ytn__eyebrow">Media · On Air</span>
+    <h2 class="nx-ytn__title" id="nx-ytn-title-en">Nexten Electronics Featured on<br>YTN Science <em>“Docu S Prime”</em></h2>
+    <p class="nx-ytn__lead">How AI is transforming manufacturing. The documentary visits Nexten Electronics, a specialist in contact pins for semiconductor burn-in test sockets, to show its production floor and technology.</p>
+
+    <div class="nx-ytn__grid">
+      <div>
+        <div class="nx-ytn__video">
+                    <button type="button" class="nx-ytn__play" data-yt="NOT9bTvIZ4A" data-start="1070" data-end="1363" data-title="YTN Science Docu S Prime – Nexten Electronics segment" aria-label="Play the Nexten Electronics segment (YTN Science Docu S Prime, 17:50–22:43)">
+            <img src="ytn-thumb-en.jpg" alt="" width="1280" height="720" loading="lazy">
+          </button>
+        </div>
+        <div class="nx-ytn__actions">
+          <a class="nx-ytn__btn nx-ytn__btn--main" href="https://youtu.be/NOT9bTvIZ4A?t=1070" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            Watch the Nexten segment
+          </a>
+          <a class="nx-ytn__btn nx-ytn__btn--ghost" href="https://youtu.be/NOT9bTvIZ4A" target="_blank" rel="noopener">Full episode (25 min, Korean)</a>
+        </div>
+      </div>
+
+      <aside class="nx-ytn__card">
+        <ul class="nx-ytn__meta"><li>YTN Science</li><li>Docu S Prime</li><li>First aired Nov 27, 2026</li></ul>
+        <h3>The AX Transformation of Manufacturing</h3>
+        <p class="nx-ytn__ep">Nexten Electronics segment · 17:50 – 22:43 (about 5 min)</p>
+        <ul class="nx-ytn__points">
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></i>
+            <div>A production floor transformed by AI<small>Contact pins for semiconductor test sockets</small></div></li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg></i>
+            <div>On-site validation of a Korean AI chip (NPU)<small>Field demonstration project</small></div></li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></i>
+            <div>Continuous AI model management<small>AI that keeps improving on the line</small></div></li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></i>
+            <div>Interview with COO Kyungna Choi</div></li>
+        </ul>
+        <a class="nx-ytn__poster" href="ytn-dokuprime-poster.jpg" target="_blank" rel="noopener">
+          <img src="ytn-dokuprime-poster.jpg" alt="Broadcast notice poster: Nexten Electronics on YTN Science Docu S Prime" loading="lazy" width="96" height="96">
+          <span>View broadcast poster<small>Air dates and key capabilities (Korean)</small></span>
+        </a>
+      </aside>
+    </div>
+
+    <p class="nx-ytn__credit">
+      Video: YTN Science “Docu S Prime”. All rights to the video belong to YTN. Shown via YouTube’s standard embed from the
+      <a href="https://www.youtube.com/channel/UCZdBJIbJz0P9xyFipgOj1fA" target="_blank" rel="noopener">official YTN Science channel</a>.
+    </p>
+  </div>
+</section>
+</div>
+<!-- ▲▲▲ English version end ▲▲▲ -->
+
+<script>
+  /* ▼ 홈페이지에 넣을 스크립트: 썸네일을 누르면 그 자리에서 넥슨전자 구간(17:50~22:43)만 재생 ▼ */
+  document.querySelectorAll('.nx-ytn__play').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var f=document.createElement('iframe');
+      f.src='https://www.youtube-nocookie.com/embed/'+btn.dataset.yt+'?start='+btn.dataset.start+'&end='+btn.dataset.end+'&autoplay=1&rel=0&playsinline=1';
+      f.title=btn.dataset.title;
+      f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      f.referrerPolicy='strict-origin-when-cross-origin';
+      f.allowFullscreen=true;
+      btn.replaceWith(f);
+    });
+  });
+  /* ▲ 홈페이지에 넣을 스크립트 끝 ▲ */
+
+  document.querySelectorAll('.preview-bar button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.preview-bar button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+      document.querySelectorAll('[data-lang-block]').forEach(function(s){s.classList.toggle('is-on',s.dataset.langBlock===b.dataset.show)});
+    });
+  });
+</script>
+</body>
+</html>

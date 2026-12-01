@@ -1,0 +1,73 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0}
+.t{position:relative;width:1280px;height:720px;overflow:hidden;font-family:"Noto Sans KR",sans-serif;color:#fff;
+  background:radial-gradient(700px 520px at 78% 52%,#1b55d6 0%,rgba(27,85,214,.25) 45%,transparent 70%),linear-gradient(120deg,#06112c 0%,#0a1a3f 55%,#0c2457 100%)}
+svg.bg{position:absolute;inset:0}
+.txt{position:absolute;left:72px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;width:640px}
+.brand{font-family:Montserrat,sans-serif;font-weight:800;letter-spacing:.22em;font-size:20px;color:#8fc4ff;display:flex;align-items:center;gap:14px}
+.brand::before{content:"";width:40px;height:3px;background:#5fb4ff}
+.prog{margin-top:30px;font-size:30px;font-weight:700;color:#cfe0ff}
+.prog b{color:#ffc83d;font-weight:900}
+.main{margin:6px 0 0;font-size:92px;font-weight:900;line-height:1.05;letter-spacing:-.03em;text-shadow:0 6px 30px rgba(0,0,0,.45)}
+.sub{margin-top:18px;font-size:32px;font-weight:700;line-height:1.35;color:#e9f1ff;word-break:keep-all}
+.sub span{color:#ffc83d}
+.chips{display:flex;gap:12px;margin-top:34px}
+.chip{white-space:nowrap;font-size:22px;font-weight:700;padding:10px 20px;border-radius:999px;background:rgba(255,255,255,.1);border:1.5px solid rgba(159,200,255,.45)}
+.chip.time{background:#ffc83d;color:#0a1a3f;border-color:#ffc83d;font-family:Montserrat,"Noto Sans KR",sans-serif}
+.play{position:absolute;right:300px;top:50%;width:118px;height:118px;margin:-59px -59px 0 0;border-radius:50%;
+  background:rgba(255,255,255,.95);box-shadow:0 0 0 14px rgba(255,255,255,.18),0 20px 50px rgba(0,0,0,.45);display:grid;place-items:center}
+.play::after{content:"";margin-left:10px;border-left:40px solid #1e6bff;border-top:25px solid transparent;border-bottom:25px solid transparent}
+.corner{position:absolute;right:44px;bottom:36px;font-size:18px;color:#9fb6dc}
+</style></head>
+<body>
+<div class="t" id="thumb">
+<svg class="bg" viewBox="0 0 1280 720" aria-hidden="true">
+  <defs>
+    <linearGradient id="chipG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b5c9e"/><stop offset=".5" stop-color="#1a2d58"/><stop offset="1" stop-color="#0d1834"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#7cc4ff" stop-opacity=".9"/><stop offset="1" stop-color="#7cc4ff" stop-opacity="0"/></radialGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="2.2"/></filter>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#5fb4ff" stroke-opacity=".07"/></pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#grid)"/>
+  <g id="traces" fill="none" stroke-linecap="round"></g>
+  <g transform="translate(980 360) rotate(0)">
+    <rect x="-150" y="-150" width="300" height="300" rx="18" fill="url(#chipG)" stroke="#8fc4ff" stroke-opacity=".7" stroke-width="2"/>
+    <rect x="-118" y="-118" width="236" height="236" rx="10" fill="none" stroke="#9fd0ff" stroke-opacity=".25"/>
+    <text x="0" y="-4" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="64" fill="#e9f1ff" opacity=".18" letter-spacing="2">NX</text>
+  </g>
+</svg>
+<div class="play" aria-hidden="true"></div>
+<div class="txt">
+  <div class="brand">NEXTEN ELECTRONICS</div>
+  <div class="prog">YTN Science <b>“Docu S Prime”</b></div>
+  <div class="main">Nexten<br>Electronics</div>
+  <div class="sub">Inside an AI-powered factory<br>for semiconductor test parts</div>
+  <div class="chips"><span class="chip time">17:50 – 22:43</span><span class="chip">5 min</span><span class="chip">COO Kyungna Choi</span></div>
+</div>
+</div>
+<script>
+// 칩에서 사방으로 뻗는 회로선 + 빛 점
+const g=document.getElementById('traces'),cx=980,cy=360,ns='http://www.w3.org/2000/svg';
+let seed=7;const r=()=>(seed=(seed*9301+49297)%233280)/233280;
+function line(d,o,w){const p=document.createElementNS(ns,'path');p.setAttribute('d',d);p.setAttribute('stroke','#5fb4ff');p.setAttribute('stroke-opacity',o);p.setAttribute('stroke-width',w);g.appendChild(p)}
+function dot(x,y,s){const c=document.createElementNS(ns,'circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',s);c.setAttribute('fill','url(#glow)');g.appendChild(c);
+ const c2=document.createElementNS(ns,'circle');c2.setAttribute('cx',x);c2.setAttribute('cy',y);c2.setAttribute('r',s/5);c2.setAttribute('fill','#dff0ff');g.appendChild(c2)}
+for(let side=0;side<4;side++){for(let i=0;i<14;i++){
+  const off=-130+i*20, len=60+r()*260, bend=(r()-.5)*160;
+  let x0,y0,x1,y1,x2,y2;
+  if(side===0){x0=cx+off;y0=cy-150;x1=x0;y1=y0-len*.5;x2=x1+bend;y2=y1-len*.6}
+  if(side===1){x0=cx+off;y0=cy+150;x1=x0;y1=y0+len*.5;x2=x1+bend;y2=y1+len*.6}
+  if(side===2){x0=cx-150;y0=cy+off;x1=x0-len*.5;y1=y0;x2=x1-len*.6;y2=y1+bend}
+  if(side===3){x0=cx+150;y0=cy+off;x1=x0+len*.5;y1=y0;x2=x1+len*.6;y2=y1+bend}
+  const o=(.25+r()*.5).toFixed(2);line(`M${x0} ${y0}L${x1} ${y1}L${x2} ${y2}`,o,1.6);
+  // 핀
+  const p=document.createElementNS(ns,'rect');const pw=side<2?8:14,ph=side<2?14:8;
+  p.setAttribute('x',x0-pw/2+(side===2?-8:side===3?0:0));p.setAttribute('y',y0-ph/2+(side===0?-6:side===1?6:0));p.setAttribute('width',pw);p.setAttribute('height',ph);p.setAttribute('fill','#b9dcff');p.setAttribute('opacity','.75');g.appendChild(p);
+  if(r()>.55)dot(x2,y2,10+r()*14);
+}}
+for(let i=0;i<26;i++)dot(560+r()*720,r()*720,4+r()*10);
+</script>
+</body></html>
